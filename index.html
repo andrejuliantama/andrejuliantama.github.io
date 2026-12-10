@@ -203,7 +203,7 @@ h2{font-size:clamp(30px,8.4vw,40px)}
 </div>
 <div class="edu" style="text-align:left;margin-top:clamp(40px,6vw,64px)">
 <div class="tile"><span class="yr">Aug 2017 – Oct 2021</span><h3>Institut Teknologi Bandung</h3><p>Bachelor of Science in Engineering, Information System and Technology. GPA 3.49 / 4.00.</p></div>
-<div class="tile"><span class="yr">Languages and interests</span><h3>Bahasa Indonesia, English, Chinese</h3><p>Outside work: sports, music, games, and following fintech and e-commerce.</p></div>
+<div class="tile"><span class="yr">Languages and interests</span><h3>Bahasa Indonesia, English, Chinese</h3><p>Outside work: travel, photography, sports, music, games, and following fintech and e-commerce.</p></div>
 </div>
 </div>
 </section>
@@ -259,7 +259,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 
 const yrs=Math.floor(((NOW[0]*12+NOW[1])-(2021*12+7))/12);
-$("stats").innerHTML=[[yrs+" yrs","at JobKred, part-time then full-time"],[projects.length,"projects built since 2022"],[jobs.length,"companies across Singapore and Indonesia"],["3","languages: Indonesian, English, Chinese"]]
+$("stats").innerHTML=[[yrs+" yrs","at JobKred, Singapore"],[projects.length,"projects built since 2022"],[jobs.length,"companies across Singapore and Indonesia"],["3","languages: Indonesian, English, Chinese"]]
 .map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
 
 const bar=(a,b,cls)=>{const e=b||NOW;const l=pct(a[0],a[1]),r=pct(e[0],e[1]+1);return `<div class="bar ${cls}" style="left:${l}%;width:${(r-l).toFixed(2)}%" title="${d(a)} to ${d(b)}"></div>`};
