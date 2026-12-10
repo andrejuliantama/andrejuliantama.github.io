@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andre Juliantama</title>
+<meta name="claude:search" content="Personal portfolio of a software engineer. Shows a career timeline drawn to true time scale, selected projects with small line drawings, work experience, skills and contact links. A clean white page with dark ink and red and blue accents, like a printed scientific plate.">
+<meta name="description" content="Andre Juliantama, software engineer. React, Next.js, TypeScript and Node.js. Five years on the JobKred B2B platform, plus systems for Indonesia's Ministry of Transportation, PLN and Bank Indonesia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal site, calm and exact, an engineer's record not a pitch
+   IDEA a scientific plate: one large figure of the career, numbered specimens of work
+   PICTURE career timeline at true time scale, roles as bars, projects as marks
+   COLOUR white, ink #10131a, carmine #c1121f for now/current, prussian #0b4f8a for work
+   TYPE Literata 600 display + Literata text
+   LAYOUT laptop: name and intro across top, timeline full width beneath; phone: stacked, label column narrows */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#555b66,#9aa2ad);--rule:light-dark(#d9dce1,#2a3038);--red:light-dark(#c1121f,#ff5a5f);--blue:light-dark(#0b4f8a,#6fb1ec);--panel:light-dark(#f5f6f8,#161a21)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--rule)}
+nav .me{font-weight:600;color:var(--ink);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:0 20px;list-style:none;margin:0;padding:0}
+nav ul a{display:inline-block;padding:10px 0;color:var(--ink);text-decoration:none}
+nav ul a:hover{color:var(--blue);text-decoration:underline}
+h1,h2,h3{font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:24px}
+h3{font-size:21px;line-height:1.25}
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:40px}
+.intro p{margin:16px 0 0;max-width:62ch}
+.lead{font-size:20px}
+.facts{margin:0;display:grid;gap:10px;font-size:16px}
+.facts div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;border-top:1px solid var(--rule);padding-top:10px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.now{color:var(--red)}
+/* timeline plate */
+.plate{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding-block:20px 8px}
+.plate figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:15px;color:var(--mute);margin-bottom:14px}
+.plate figcaption b{color:var(--ink);font-weight:600}
+.key{display:flex;gap:16px;flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:14px;height:8px;margin-right:6px;vertical-align:middle;background:var(--blue)}
+.key .k2::before{background:var(--red)}
+.key .k4::before{background:color-mix(in srgb,var(--blue) 30%,var(--bg));outline:1px solid var(--blue);outline-offset:-1px}
+.key .k3::before{width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.tl{display:grid;grid-template-columns:9.5em minmax(0,1fr);row-gap:6px}
+.tl .lab{font-size:15px;padding:6px 12px 6px 0;line-height:1.25;align-self:center}
+.tl .lab small{display:block;color:var(--mute);font-size:13px}
+.track{position:relative;min-height:38px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px calc(10% - 0px))}
+.bar{position:absolute;top:9px;height:20px;background:var(--blue)}
+.bar.cur{background:var(--red)}
+.bar.edu{background:transparent;border:2px solid var(--ink)}
+.bar.pt{background:color-mix(in srgb,var(--blue) 30%,var(--bg));border:1px solid var(--blue)}
+.bar.cur.pt{background:color-mix(in srgb,var(--red) 30%,var(--bg));border-color:var(--red)}
+.dot{position:absolute;top:12px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.axis{position:relative;height:28px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.axis span{position:absolute;top:6px;transform:translateX(-50%)}
+/* work */
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:0 56px}
+.p{display:grid;grid-template-columns:88px minmax(0,1fr);gap:18px;padding:24px 0;border-top:1px solid var(--rule)}
+.p svg{width:88px;height:88px;color:var(--blue)}
+.p .yr{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.p p{margin:6px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:14px}
+.tags li{border:1px solid var(--rule);padding:1px 8px;border-radius:3px;white-space:nowrap}
+/* experience */
+.alt{background:var(--panel)}
+.jobs{list-style:none;margin:0;padding:0}
+.jobs li{display:grid;grid-template-columns:12em minmax(0,1fr);gap:8px 32px;padding:20px 0;border-top:1px solid var(--rule)}
+.jobs .when{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.jobs .when span{display:block;white-space:nowrap}
+.jobs p{margin:6px 0 0;max-width:62ch}
+.jobs .where{color:var(--mute);font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 64px}
+.skills{display:grid;gap:18px}
+.skills h3{font-size:17px;margin-bottom:8px}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 56px;align-items:start}
+.links{list-style:none;margin:0;padding:0;font-size:18px}
+.links li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.links li span:first-child{color:var(--mute)}
+.links a{overflow-wrap:anywhere}
+.copy{font:inherit;font-size:15px;margin-left:10px;padding:6px 12px;min-height:36px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer}
+.copy:hover{border-color:var(--ink)}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
+@media(max-width:860px){.intro,.cols,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+body{font-size:16px}
+.lead{font-size:18px}
+.tl{grid-template-columns:6.2em minmax(0,1fr)}
+.tl .lab{font-size:13px;padding-right:8px}
+.tl .lab small{display:none}
+.axis span:nth-child(even){display:none}
+.jobs li{grid-template-columns:minmax(0,1fr)}
+.jobs .when span{display:inline;margin-right:12px}
+.p{grid-template-columns:64px minmax(0,1fr)}
+.p svg{width:64px;height:64px}
+}
+</style>
+</head>
+<body>
+<header class="band" style="padding-block:0">
+<nav class="wrap" aria-label="Main">
+<a class="me" href="#top">Andre Juliantama</a>
+<ul><li><a href="#work">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+</header>
+
+<main id="top">
+<section class="band">
+<div class="wrap">
+<div class="intro">
+<div>
+<h1>Andre Juliantama, software engineer</h1>
+<p class="lead">I build web and mobile products with React, Next.js, TypeScript and Node.js. For five years I've worked on the JobKred B2B platform, and alongside it I've built systems for Indonesia's Ministry of Transportation, PLN and Bank Indonesia.</p>
+</div>
+<dl class="facts">
+<div><dt>Now</dt><dd class="now">Software Engineer, JobKred</dd></div>
+<div><dt>Focus</dt><dd>Web (front-end and full-stack) and mobile</dd></div>
+<div><dt>Education</dt><dd>B.Sc. Information System and Technology, Institut Teknologi Bandung</dd></div>
+<div><dt>Languages</dt><dd>Bahasa Indonesia, English, Chinese</dd></div>
+</dl>
+</div>
+
+<figure class="plate" style="margin:0" aria-label="Career timeline from 2017 to 2026">
+<figcaption><b>Career, 2017 to today</b>
+<span class="key"><span>Full-time</span><span class="k4">Part-time</span><span class="k2">Current role</span><span class="k3">Project</span></span></figcaption>
+<div class="tl" id="tl"></div>
+</figure>
+</div>
+</section>
+
+<section class="band" id="work">
+<div class="wrap">
+<h2>Projects, 2022 to 2026</h2>
+<div class="work" id="projects"></div>
+</div>
+</section>
+
+<section class="band alt" id="experience">
+<div class="wrap">
+<h2>Experience</h2>
+<ul class="jobs" id="jobs"></ul>
+</div>
+</section>
+
+<section class="band" id="skills">
+<div class="wrap cols">
+<div>
+<h2>Skills</h2>
+<div class="skills">
+<div><h3>Front end</h3><ul class="tags"><li>React</li><li>Next.js</li><li>TypeScript</li><li>AngularJS</li><li>Material UI</li><li>Tailwind CSS</li><li>CSS / Sass</li><li>Styled Components</li><li>GraphQL</li></ul></div>
+<div><h3>Back end</h3><ul class="tags"><li>Node.js</li><li>Sequelize</li><li>Python</li><li>Django REST Framework</li><li>Kotlin</li><li>C#</li></ul></div>
+<div><h3>Mobile and desktop</h3><ul class="tags"><li>Flutter / Dart</li><li>React Native</li><li>Electron</li></ul></div>
+<div><h3>Testing</h3><ul class="tags"><li>Jest</li><li>Cypress</li></ul></div>
+</div>
+</div>
+<div>
+<h2>Education</h2>
+<h3>Institut Teknologi Bandung</h3>
+<p style="margin:6px 0 0">Bachelor of Science in Engineering, Information System and Technology. GPA 3.49 / 4.00.</p>
+<p style="margin:4px 0 0;color:var(--mute);font-size:15px">Aug 2017 to Oct 2021</p>
+<h3 style="margin-top:32px">Outside work</h3>
+<p style="margin:6px 0 0">Sports, music, games, and following fintech and e-commerce.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="contact">
+<div class="wrap contact">
+<div>
+<h2>Get in touch</h2>
+<p style="margin:0;max-width:52ch">I'm open to engineering roles and freelance web or mobile projects. Email is the fastest way to reach me.</p>
+</div>
+<ul class="links">
+<li><span>Email</span><span><a href="mailto:juliantamaandre@gmail.com">juliantamaandre@gmail.com</a><button class="copy" id="cp" type="button">Copy</button></span></li>
+<li><span>GitHub</span><a href="https://github.com/andrejuliantama">github.com/andrejuliantama</a></li>
+<li><span>LinkedIn</span><a href="https://www.linkedin.com/in/andre-juliantama/">linkedin.com/in/andre-juliantama</a></li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">Andre Juliantama · 2026</div></footer>
+
+<script>
+{
+const T0=2017,T1=2027;
+const pct=(y,m)=>((y+(m-1)/12-T0)/(T1-T0)*100).toFixed(2);
+const NOW=[2026,12];
+const jobs=[
+{co:"JobKred",loc:"Singapore",roles:[["Software Engineer, full-time",[2022,4],null],["Software Engineer, part-time",[2021,7],[2022,3]]],did:"Building the JobKred B2B platform with React, TypeScript, Material UI and Kotlin.",cur:true},
+{co:"Allure AI",loc:"Jakarta, Indonesia",roles:[["Front-End Engineer, part-time",[2021,3],[2022,9]]],did:"Built Allure AI's B2B and B2C web and mobile apps with Next.js, TypeScript, Django REST Framework, GraphQL, React Native and Tailwind CSS.",pt:true},
+{co:"GDP Labs",loc:"Jakarta, Indonesia",roles:[["Software Development Engineer, full-time",[2021,10],[2022,3]]],did:"Developed the Catapa web app in AngularJS."},
+{co:"Funder",loc:"Bandung, Indonesia",roles:[["iOS Developer, internship",[2020,6],[2020,9]]],did:"Developed the Funder mobile apps in Flutter and Dart."},
+{co:"Sagara Technology",loc:"Bandung, Indonesia",roles:[["Front-End Developer, internship",[2020,6],[2020,8]]],did:"Developed an equity crowdfunding platform in React."}
+];
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const d=a=>a?M[a[1]-1]+" "+a[0]:"present";
+
+const art={
+survey:'<rect x="14" y="10" width="60" height="70" rx="2"/><path d="M24 26h8v8h-8zM24 44h8v8h-8zM24 62h8v8h-8z"/><path d="M25 48l3 3 5-7" stroke-width="2.5"/><path d="M40 30h24M40 48h24M40 66h18"/>',
+meter:'<circle cx="44" cy="48" r="32"/><path d="M20 56a26 26 0 0 1 48 0"/><path d="M44 52l14-16" stroke-width="2.5"/><circle cx="44" cy="52" r="3" fill="currentColor"/><rect x="32" y="62" width="24" height="9"/><path d="M44 10v-4M18 22l-3-3M70 22l3-3"/>',
+review:'<rect x="10" y="12" width="68" height="64" rx="2"/><path d="M10 28h68"/><path d="M18 40h20M18 52h20M18 64h20"/><path d="M46 40h24" stroke-width="5"/><path d="M46 52h16" stroke-width="5"/><path d="M46 64h20" stroke-width="5"/>',
+stock:'<path d="M10 78h70M10 78V10"/><path d="M16 64l12-10 10 6 12-20 10 8 14-24" stroke-width="2.5"/><path d="M22 70v-8M34 70v-14M46 70v-6M58 70v-18M70 70v-26"/>',
+security:'<path d="M44 8l30 10v22c0 20-14 34-30 40C28 74 14 60 14 40V18z"/><path d="M30 44l10 10 18-20" stroke-width="2.5"/>',
+savings:'<ellipse cx="34" cy="70" rx="20" ry="6"/><path d="M14 70v-8M54 70v-8"/><ellipse cx="34" cy="62" rx="20" ry="6"/><path d="M14 62v-8M54 62v-8"/><ellipse cx="34" cy="54" rx="20" ry="6"/><ellipse cx="60" cy="28" rx="18" ry="6"/><path d="M42 28v10c0 3 8 6 18 6s18-3 18-6V28"/>',
+pay:'<rect x="8" y="22" width="44" height="44" rx="4"/><path d="M8 34h44"/><path d="M18 52h14"/><path d="M56 44h24M70 34l10 10-10 10" stroke-width="2.5"/>'
+};
+const projects=[
+["E-Survey System",2026,"Survey content management system for Indonesia's Ministry of Transportation.",["Node.js","Next.js"],"survey"],
+["PLN Advanced Metering Infrastructure",2025,"Middleware server that manages the data flowing between smart electricity meters and a client system.",["Node.js"],"meter"],
+["BI Digital Quick Review",2024,"Website for running Bank Indonesia's internal business-proposal competition.",["Node.js","Next.js","Python"],"review"],
+["Stock Simulation Research",2024,"Research website for a dissertation, made in collaboration with an associate professor at Pradita University.",["Node.js","Next.js"],"stock"],
+["SP Security Centralized Platform",2024,"Website and mobile app for managing on-site security tasks.",["Node.js","Next.js","Flutter"],"security"],
+["Ekacellular Nabung",2022,"Web app for savings.",["Node.js","Next.js"],"savings"],
+["Transfree Single Link Payment",2022,"Web app for quick checkout through a single payment link.",["Node.js","Next.js"],"pay"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bar=(a,b,cls)=>{const e=b||NOW;const l=pct(a[0],a[1]),r=pct(e[0],e[1]+1);return `<div class="bar ${cls}" style="left:${l}%;width:${(r-l).toFixed(2)}%" title="${d(a)} to ${d(b)}"></div>`};
+
+let rows=`<div class="lab">ITB<small>B.Sc.</small></div><div class="track">${bar([2017,8],[2021,10],"edu")}</div>`;
+for(const j of jobs){
+const bars=j.roles.map(r=>bar(r[1],r[2],(j.cur&&!r[2]?"cur":"")+(/part-time/.test(r[0])?" pt":""))).join("");
+rows+=`<div class="lab">${esc(j.co)}<small>${esc(j.roles[0][0].split(", ")[1])}</small></div><div class="track">${bars}</div>`;
+}
+const py={};
+const dots=projects.map(p=>{py[p[1]]=(py[p[1]]||0)+1;const n=py[p[1]];return `<div class="dot" style="left:calc(${pct(p[1],4)}% + ${(n-1)*17}px)" title="${esc(p[0])} (${p[1]})"></div>`}).join("");
+rows+=`<div class="lab">Projects<small>${projects.length} built</small></div><div class="track projrow">${dots}</div>`;
+let ax="";for(let y=T0;y<T1;y++)ax+=`<span style="left:${pct(y,7)}%">${y}</span>`;
+rows+=`<div></div><div class="axis" aria-hidden="true">${ax}</div>`;
+document.getElementById("tl").innerHTML=rows;
+
+document.getElementById("projects").innerHTML=projects.map(p=>`<article class="p">
+<svg viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art[p[4]]}</svg>
+<div><div class="yr">${p[1]}</div><h3>${esc(p[0])}</h3><p>${esc(p[2])}</p><ul class="tags">${p[3].map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></article>`).join("");
+
+document.getElementById("jobs").innerHTML=jobs.map(j=>`<li><div class="when">${j.roles.map(r=>`<span>${d(r[1])} – ${d(r[2])}</span>`).join("")}</div>
+<div><h3>${esc(j.co)} <span class="where">· ${esc(j.loc)}</span></h3>${j.roles.map(r=>`<div${j.cur&&!r[2]?' class="now"':''}>${esc(r[0])}</div>`).join("")}<p>${esc(j.did)}</p></div></li>`).join("");
+
+const cp=document.getElementById("cp");
+cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("juliantamaandre@gmail.com");cp.textContent="Copied"}catch(e){cp.textContent="Select and copy"}setTimeout(()=>cp.textContent="Copy",2000)});
+}
+</script>
+</body>
+</html>
