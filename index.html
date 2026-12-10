@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andre Juliantama</title>
 <meta name="claude:search" content="Personal portfolio of a software engineer in a clean product-launch style. Large centred headlines, a frosted sticky navigation bar, key numbers, a career timeline on a black band, rounded grey project tiles with line drawings, experience, skills and contact.">
-<meta name="description" content="Andre Juliantama, software engineer. React, Next.js, TypeScript and Node.js. Five years on the JobKred B2B platform, plus systems for Indonesia's Ministry of Transportation, PLN and Bank Indonesia.">
+<meta name="description" content="Andre Juliantama, software engineer. React, Next.js, TypeScript and Node.js. Five years on the JobKred B2B platform, sixteen freelance and side projects since 2020, including systems for Indonesia's Ministry of Transportation, PLN and Bank Indonesia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -83,6 +83,15 @@ h3{font-size:24px;line-height:1.17;letter-spacing:-.02em}
 .tile.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:24px 40px}
 .tile.big h3{font-size:clamp(30px,4vw,40px);letter-spacing:-.03em}
 .tile.big svg{width:min(100%,240px);height:auto;justify-self:center;padding:0;margin:0}
+.by{font-size:14px;color:var(--mute);margin-top:2px}
+.moreh{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;margin-top:clamp(64px,9vw,104px);text-align:left}
+.list{margin-top:24px;text-align:left;border-bottom:1px solid var(--rule)}
+.yrg{display:grid;grid-template-columns:6em minmax(0,1fr);gap:0 24px;border-top:1px solid var(--rule);padding:20px 0 8px}
+.yrg>b{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:6px 32px;padding:4px 0 18px}
+.row h4{margin:0;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.row p{margin:4px 0 0;color:var(--mute);font-size:16px}
+.row .meta{font-size:14px;color:var(--mute);padding-top:3px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:6px 0 0;padding:0;font-size:13px}
 .tags li{background:color-mix(in srgb,var(--ink) 7%,transparent);padding:4px 10px;border-radius:980px;white-space:nowrap}
 /* experience */
@@ -135,12 +144,14 @@ footer a{color:var(--mute)}
 .tile.big{grid-template-columns:minmax(0,1fr)}
 .tile.big svg{width:140px;justify-self:start}
 .jobs li{grid-template-columns:minmax(0,1fr)}
+.yrg,.row{grid-template-columns:minmax(0,1fr)}
+.yrg>b{font-size:22px;margin-bottom:6px}
 .nav ul li:not(:last-child){display:none}
 .tl{grid-template-columns:5.8em minmax(0,1fr)}
 .lab{font-size:13px;padding-right:8px}
 .lab small{display:none}
 .axis span:nth-child(even){display:none}
-.dot{width:8px;height:8px;margin-left:-4px;top:13px}
+.dot{width:7px;height:7px;margin-left:-3.5px;top:13px}
 .role span{display:block;margin-left:0}
 h2{font-size:clamp(30px,8.4vw,40px)}
 .br{display:none}
@@ -168,7 +179,7 @@ h2{font-size:clamp(30px,8.4vw,40px)}
 
 <section class="sec dark center" id="career">
 <div class="wrap">
-<h2>Five years on one platform.<br class="br"> Seven projects beside it.</h2>
+<h2>Five years on one platform.<br class="br"> Sixteen projects along the way.</h2>
 <p class="sub">At JobKred since 2021, building its B2B platform. Alongside it, systems for Indonesia's Ministry of Transportation, PLN and Bank Indonesia.</p>
 <figure class="tlbox rise" style="margin-inline:0" aria-label="Career timeline from 2017 to 2026">
 <figcaption class="key"><span>Full-time</span><span class="k2">Part-time</span><span class="k3">Current role</span><span class="k4">Project</span></figcaption>
@@ -180,8 +191,10 @@ h2{font-size:clamp(30px,8.4vw,40px)}
 <section class="sec center" id="work">
 <div class="wrap">
 <h2>Projects.</h2>
-<p class="sub">From government survey tools to smart-meter middleware, 2022 to 2026.</p>
+<p class="sub">From mobile games to smart-meter middleware, 2020 to today.</p>
 <div class="tiles" id="projects" style="text-align:left"></div>
+<h3 class="moreh">More projects</h3>
+<div class="list" id="list"></div>
 </div>
 </section>
 
@@ -241,25 +254,34 @@ survey:'<rect x="14" y="10" width="60" height="70" rx="6"/><path d="M24 26h8v8h-
 meter:'<circle cx="44" cy="48" r="32"/><path d="M20 56a26 26 0 0 1 48 0"/><path d="M44 52l14-16" stroke-width="2.5"/><circle cx="44" cy="52" r="3" fill="currentColor"/><rect x="32" y="62" width="24" height="9" rx="2"/><path d="M44 10v-4M18 22l-3-3M70 22l3-3"/>',
 review:'<rect x="10" y="12" width="68" height="64" rx="6"/><path d="M10 28h68"/><path d="M18 40h20M18 52h20M18 64h20"/><path d="M46 40h24" stroke-width="5"/><path d="M46 52h16" stroke-width="5"/><path d="M46 64h20" stroke-width="5"/>',
 stock:'<path d="M10 78h70M10 78V10"/><path d="M16 64l12-10 10 6 12-20 10 8 14-24" stroke-width="2.5"/><path d="M22 70v-8M34 70v-14M46 70v-6M58 70v-18M70 70v-26"/>',
-security:'<path d="M44 8l30 10v22c0 20-14 34-30 40C28 74 14 60 14 40V18z"/><path d="M30 44l10 10 18-20" stroke-width="2.5"/>',
-savings:'<ellipse cx="34" cy="70" rx="20" ry="6"/><path d="M14 70v-8M54 70v-8"/><ellipse cx="34" cy="62" rx="20" ry="6"/><path d="M14 62v-8M54 62v-8"/><ellipse cx="34" cy="54" rx="20" ry="6"/><ellipse cx="60" cy="28" rx="18" ry="6"/><path d="M42 28v10c0 3 8 6 18 6s18-3 18-6V28"/>',
-pay:'<rect x="8" y="22" width="44" height="44" rx="6"/><path d="M8 34h44"/><path d="M18 52h14"/><path d="M56 44h24M70 34l10 10-10 10" stroke-width="2.5"/>'
+security:'<path d="M44 8l30 10v22c0 20-14 34-30 40C28 74 14 60 14 40V18z"/><path d="M30 44l10 10 18-20" stroke-width="2.5"/>'
 };
+// [name, year label, year on timeline, description, tech, drawing (highlights only), role]
 const projects=[
-["E-Survey System",2026,"Survey content management system for Indonesia's Ministry of Transportation.",["Node.js","Next.js"],"survey"],
-["PLN Advanced Metering Infrastructure",2025,"Middleware server that manages the data flowing between smart electricity meters and a client system.",["Node.js"],"meter"],
-["BI Digital Quick Review",2024,"Website for running Bank Indonesia's internal business-proposal competition.",["Node.js","Next.js","Python"],"review"],
-["Stock Simulation Research",2024,"Research website for a dissertation, made in collaboration with an associate professor at Pradita University.",["Node.js","Next.js"],"stock"],
-["SP Security Centralized Platform",2024,"Website and mobile app for managing on-site security tasks.",["Node.js","Next.js","Flutter"],"security"],
-["Ekacellular Nabung",2022,"Web app for savings.",["Node.js","Next.js"],"savings"],
-["Transfree Single Link Payment",2022,"Web app for quick checkout through a single payment link.",["Node.js","Next.js"],"pay"]
+["E-Survey System","2025 – present",2025,"Survey platform for Indonesia's Ministry of Transportation, with a survey builder and an analytics dashboard.",["Next.js","TypeScript","Node.js","MongoDB"],"survey","Full stack, QA and DevOps"],
+["PLN Advanced Metering Infrastructure","2025",2025,"Middleware server for smart electricity meters. It decodes the data meters upload, stores it, streams it to Kafka, and sends commands back, such as reading a meter or switching it on or off.",["Node.js","TypeScript","Kafka","MongoDB"],"meter","Full stack"],
+["BI Digital AI Quick Review","2024",2024,"Web app for grading proposals in Bank Indonesia's internal business-proposal competition, with a results dashboard.",["React","TypeScript","Node.js","MongoDB"],"review","Full stack"],
+["Stock Simulation Research","2023 – 2024",2023,"Trading simulation web app that gathers research data for a dissertation, made in collaboration with an associate professor at Pradita University. Built in two phases.",["Next.js","TypeScript","Node.js","PostgreSQL"],"stock","Full stack"],
+["SP Security Centralized Platform","2024",2024,"Website and mobile app for managing on-site security tasks.",["Node.js","Next.js","Flutter"],"security","Full stack"],
+["Indotrans Makmur Jaya company profile","2023",2023,"Company profile website for PT Indotrans Makmur Jaya.",[],null,"Front end"],
+["Transfree Single Link Payment","2022",2022,"Lets sellers generate a payment link and buyers check out with the payment method they choose.",["Next.js","Node.js"],null,"Front end"],
+["Ekacellular Nabung","2022",2022,"Web app for savings.",["Next.js","MUI","Node.js"],null,"Front end"],
+["App Rumah","2022",2022,"Internal platform for recording house sales.",["Next.js","MUI","Node.js"],null,"Front end"],
+["Coinfolks Mobile App","2022",2022,"Mobile app for Coinfolks.",["React Native","Expo","TypeScript"],null,"Front end"],
+["ForGetMed","2021",2021,"Website that lets doctors check whether patients are taking their medicine as planned.",["Next.js"],null,"Front end"],
+["Oktan ITB","2021",2021,"Competition website for ITB's pharmacy student association.",["Next.js","WordPress","PHP"],null,"Front end"],
+["GTC Edu","2020",2020,"Try-out (practice exam) app for high school students, on web and mobile.",["Next.js","Flutter","Node.js"],null,"Front end, web and mobile"],
+["ICEE","2020",2020,"Competition website for ITB's civil engineering student association.",["Next.js","PHP","SCSS"],null,"Front end"],
+["Today I Feel","2020",2020,"Mobile visual novel game.",["Ren'Py"],null,"Project manager"],
+["Perfect Beauty","2020",2020,"Mobile visual novel game.",["Unity","C#"],null,"Project manager and game engineer"]
 ];
+const hi=projects.filter(p=>p[5]),rest=projects.filter(p=>!p[5]);
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 
 const yrs=Math.floor(((NOW[0]*12+NOW[1])-(2021*12+7))/12);
-$("stats").innerHTML=[[yrs+" yrs","at JobKred, Singapore"],[projects.length,"projects built since 2022"],[jobs.length,"companies across Singapore and Indonesia"],["3","languages: Indonesian, English, Chinese"]]
+$("stats").innerHTML=[[yrs+" yrs","at JobKred, Singapore"],[projects.length,"projects built since 2020"],[jobs.length,"companies across Singapore and Indonesia"],["3","languages: Indonesian, English, Chinese"]]
 .map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
 
 const bar=(a,b,cls)=>{const e=b||NOW;const l=pct(a[0],a[1]),r=pct(e[0],e[1]+1);return `<div class="bar ${cls}" style="left:${l}%;width:${(r-l).toFixed(2)}%" title="${d(a)} to ${d(b)}"></div>`};
@@ -269,7 +291,7 @@ const bars=j.roles.map(r=>bar(r[1],r[2],(j.cur&&!r[2]?"cur":"")+(/part-time/.tes
 rows+=`<div class="lab">${esc(j.co)}<small>${esc(j.roles[0][0].split(", ")[1])}</small></div><div class="track">${bars}</div>`;
 }
 const py={};
-const dots=projects.map(p=>{py[p[1]]=(py[p[1]]||0)+1;const n=py[p[1]];return `<div class="dot" style="left:calc(${pct(p[1],4)}% + ${(n-1)*(innerWidth<700?10:16)}px)" title="${esc(p[0])} (${p[1]})"></div>`}).join("");
+const dots=projects.map(p=>{py[p[2]]=(py[p[2]]||0)+1;const n=py[p[2]];return `<div class="dot" style="left:calc(${pct(p[2],3)}% + ${(n-1)*(innerWidth<700?6:15)}px)" title="${esc(p[0])} (${esc(p[1])})"></div>`}).join("");
 rows+=`<div class="lab">Projects<small>${projects.length} built</small></div><div class="track">${dots}</div>`;
 let ax="";for(let y=T0;y<T1;y++)ax+=`<span style="left:${pct(y,7)}%">${y}</span>`;
 rows+=`<div></div><div class="axis" aria-hidden="true">${ax}</div>`;
@@ -277,8 +299,11 @@ $("tl").innerHTML=rows;
 document.querySelectorAll("#tl .track").forEach((t,i)=>t.querySelectorAll(".bar,.dot").forEach((b,k)=>b.style.transitionDelay=(i*.12+k*.08)+"s"));
 
 const svg=k=>`<svg viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art[k]}</svg>`;
-$("projects").innerHTML=projects.map((p,i)=>`<article class="tile rise${i===0?" big":""}">
-<div><span class="yr">${i===0?"Latest · ":""}${p[1]}</span><h3>${esc(p[0])}</h3><p>${esc(p[2])}</p><ul class="tags">${p[3].map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>${svg(p[4])}</article>`).join("");
+const tags=t=>t.length?`<ul class="tags">${t.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+$("projects").innerHTML=hi.map((p,i)=>`<article class="tile rise${i===0?" big":""}">
+<div><span class="yr">${i===0?"Latest · ":""}${esc(p[1])}</span><h3>${esc(p[0])}</h3><p>${esc(p[3])}</p><div class="by">${esc(p[6])}</div>${tags(p[4])}</div>${svg(p[5])}</article>`).join("");
+const byYear={};for(const p of rest)(byYear[p[2]]=byYear[p[2]]||[]).push(p);
+$("list").innerHTML=Object.keys(byYear).sort((a,b)=>b-a).map(y=>`<div class="yrg rise"><b>${y}</b><div>${byYear[y].map(p=>`<div class="row"><div><h4>${esc(p[0])}</h4><p>${esc(p[3])}</p></div><div class="meta">${esc(p[6])}${tags(p[4])}</div></div>`).join("")}</div></div>`).join("");
 
 $("jobs").innerHTML=jobs.map(j=>`<li class="rise"><div><h3>${esc(j.co)}</h3><div class="where">${esc(j.loc)}</div></div>
 <div>${j.roles.map(r=>`<div class="role${j.cur&&!r[2]?" now":""}">${esc(r[0])}<span>${d(r[1])} – ${d(r[2])}</span></div>`).join("")}<p>${esc(j.did)}</p></div></li>`).join("");
